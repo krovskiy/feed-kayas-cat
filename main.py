@@ -37,7 +37,7 @@ def main():
                 pygame.quit()
                 sys.exit()
             elif event.type == pygame.MOUSEBUTTONDOWN:
-                if food.rect.collidepoint(event.pos):
+                if not shopWindowOpen and food.rect.collidepoint(event.pos):
                     pygame.mouse.set_cursor(pygame.SYSTEM_CURSOR_HAND)
                     food.dragging = True
                 if gametitle.rect.collidepoint(event.pos):
@@ -68,6 +68,7 @@ def main():
             elif event.type == pygame.MOUSEBUTTONUP:
                 if food.dragging:
                     food.dragging = False
+                    food.rect.center = event.pos
                     if hitboxx.colliderect(food.rect):
                         nomnom.play()
                         print('Is fed')
@@ -75,8 +76,7 @@ def main():
                         scoreboard.update_score(gfd(fish_image[food.current_image]))
                     else:
                         food.reset_position(food_reset_position)
-                if shopButtonWindow.is_clicked(mouse_pos):
-                    shopButtonWindow.image = shopButton
+                shopButtonWindow.image = shopButton
             elif event.type == pygame.MOUSEMOTION:
                 if food.dragging:
                     pygame.mouse.set_cursor(pygame.SYSTEM_CURSOR_HAND)
